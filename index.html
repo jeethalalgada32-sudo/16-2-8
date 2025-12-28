@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlow Max</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="video-bg-container">
+        <div id="player"></div>
+    </div>
+    <div class="dark-overlay"></div>
+
+    <div class="app-container">
+        
+        <header>
+            <h3>StreamFlow 🎵</h3>
+        </header>
+
+        <div id="home-view" class="view active">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search song...">
+                <button onclick="searchMusic()"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="results-container" class="list-area"></div>
+        </div>
+
+        <div id="library-view" class="view">
+            <div class="section-header">
+                <h2>My Library ❤️</h2>
+                <button onclick="clearLib()" class="clear-btn">Clear</button>
+            </div>
+            <div id="library-container" class="list-area"></div>
+        </div>
+
+        <div id="history-view" class="view">
+            <div class="section-header">
+                <h2>History 🕒</h2>
+                <button onclick="clearHistory()" class="clear-btn">Clear</button>
+            </div>
+            <div id="history-container" class="list-area">
+                <div class="empty-state"><p>No history yet.</p></div>
+            </div>
+        </div>
+
+        <div id="stats-view" class="view">
+            <div class="section-header">
+                <h2>Top Artists 🏆</h2>
+                <button onclick="clearStats()" class="clear-btn">Reset</button>
+            </div>
+            <div id="stats-container" class="list-area">
+                </div>
+        </div>
+
+        <div class="player-bar" onclick="openFullPlayer()">
+            <div class="song-details">
+                <h4 id="mini-title">Not Playing</h4>
+                <p id="mini-artist">Select a song</p>
+            </div>
+            <div class="mini-controls">
+                <button onclick="event.stopPropagation(); togglePlay()" class="play-btn-circle">
+                    <i id="mini-play-icon" class="fas fa-play"></i>
+                </button>
+            </div>
+            <div class="progress-wrapper"><div class="progress-bar" id="mini-progress"></div></div>
+        </div>
+
+        <div id="full-player-view">
+            <div class="full-player-header">
+                <button onclick="closeFullPlayer()" style="font-size: 24px; padding: 10px;">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                
+                <span>Now Playing</span>
+                
+                <button><i class="fas fa-ellipsis-v"></i></button>
+            </div>
+            
+            <div class="video-spacer"></div>
+
+            <div class="full-player-controls">
+                <div class="full-info">
+                    <h2 id="full-title">Song Title</h2>
+                    <p id="full-artist">Artist Name</p>
+                </div>
+                
+                <div class="full-progress-container" onclick="seekSong(event)">
+                    <div class="full-progress-bar" id="full-progress"></div>
+                </div>
+
+                <div class="main-controls">
+                    <button onclick="seek(-10)"><i class="fas fa-backward"></i></button>
+                    <button onclick="togglePlay()" class="big-play-btn">
+                        <i id="full-play-icon" class="fas fa-play"></i>
+                    </button>
+                    <button onclick="seek(10)"><i class="fas fa-forward"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <button onclick="switchTab('home')" class="nav-item active"><i class="fas fa-home"></i> <span>Home</span></button>
+            <button onclick="switchTab('library')" class="nav-item"><i class="fas fa-heart"></i> <span>Library</span></button>
+            <button onclick="switchTab('history')" class="nav-item"><i class="fas fa-history"></i> <span>History</span></button>
+            <button onclick="switchTab('stats')" class="nav-item"><i class="fas fa-chart-bar"></i> <span>Stats</span></button>
+        </nav>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
